@@ -208,7 +208,6 @@ app.post('/Loja/eliminar/:cod', async (req, res) => {
     }
 });
 
-/////////////////////////////////////////////////////////////////////////////////
 
 // Rota para listar um novo empregado
 app.post('/empregados/listar', async (req, res) => {
