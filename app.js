@@ -226,48 +226,46 @@ app.post('/empregados/listar', async (req, res) => {
 app.post('/Empregados/ver_informacoes', async (req, res) => {
     try {
         const { id, idloja, nome, funcao, email } = req.body;
-        const sql = 'INSERT INTO Loja (stamp, nome, local, telefone, email, website) VALUES (?, ?, ?, ?, ?, ?)';
-        const [result] = await db.query(sql, [stamp, nome, local, telefone, email, website]);
-        res.json({ id: result.insertId, stamp, nome, local, telefone, email, website });
+        const sql = 'INSERT INTO Loja (id, idloja, nome, funcao, email) VALUES (?, ?, ?, ?, ?, ?)';
+        const [result] = await db.query(sql, [id, idloja, nome, funcao, email]);
+        res.json({ id: result.insertId, id, idloja, nome, funcao, email });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
 })
 
 // Rota para inserir registro
-app.post('/Loja/inserir', async (req, res) => {
+app.post('/Empregados/inserir', async (req, res) => {
     try {
-        const { stamp, nome, local, telefone, email, website } = req.body;
-        const sql = 'INSERT INTO Loja (stamp, nome, local, telefone, email, website) VALUES (?, ?, ?, ?, ?, ?)';
-        const [result] = await db.query(sql, [stamp, nome, local, telefone, email, website]);
-        res.json({ id: result.insertId, stamp, nome, local, telefone, email, website });
+        const { id, idloja, nome, funcao, email } = req.body;
+        const sql = 'INSERT INTO Loja (id, idloja, nome, funcao, email) VALUES (?, ?, ?, ?, ?)';
+        const [result] = await db.query(sql, [id, idloja, nome, funcao, email]);
+        res.json({ id: result.insertId, id, idloja, nome, funcao, email });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
 });
 
 // Rota para Editar registro
-app.post('/Loja/editar', async (req, res) => {
-    try {
-        const { stamp, nome, local, telefone, email, website } = req.body;
-        const sql = 'INSERT INTO Loja (stamp, nome, local, telefone, email, website) VALUES (?, ?, ?, ?, ?, ?)';
-        const [result] = await db.query(sql, [stamp, nome, local, telefone, email, website]);
-        res.json({ id: result.insertId, stamp, nome, local, telefone, email, website });
+app.post('/Empregados/editar', async (req, res) => {
+      try {
+        const { id, idloja, nome, funcao, email } = req.body;
+        const sql = 'INSERT INTO Loja (id, idloja, nome, funcao, email) VALUES (?, ?, ?, ?, ?)';
+        const [result] = await db.query(sql, [id, idloja, nome, funcao, email]);
+        res.json({ id: result.insertId, id, idloja, nome, funcao, email });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
 });
 
 
-// Rota para eliminar loja
-app.post('/Loja/eliminar/:cod', async (req, res) => {
-    try {
-        const sql  = 'DELETE FROM Loja WHERE stamp = ?';
-        const [result] = await db.query(sql, [req.params.cod]);
-        if (result.affectedRows === 0) {
-            return res.status(404).json({ error: 'Loja não encontrado' });
-        }
-        res.json({ message: 'Loja eliminado com sucesso' });
+// Rota para eliminar empregados
+app.post('/Empregados/eliminar/:cod', async (req, res) => {
+     try {
+        const { id, idloja, nome, funcao, email } = req.body;
+        const sql = 'INSERT INTO Loja (id, idloja, nome, funcao, email) VALUES (?, ?, ?, ?, ?)';
+        const [result] = await db.query(sql, [id, idloja, nome, funcao, email]);
+        res.json({ id: result.insertId, id, idloja, nome, funcao, email });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
