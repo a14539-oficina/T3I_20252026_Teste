@@ -226,7 +226,7 @@ app.post('/empregados/listar', async (req, res) => {
 app.post('/Empregados/ver_informacoes', async (req, res) => {
     try {
         const { id, idloja, nome, funcao, email } = req.body;
-        const sql = 'INSERT INTO Loja (id, idloja, nome, funcao, email) VALUES (?, ?, ?, ?, ?, ?)';
+        const sql = 'INSERT INTO Loja (id, idloja, nome, funcao, email) VALUES (?, ?, ?, ?, ?)';
         const [result] = await db.query(sql, [id, idloja, nome, funcao, email]);
         res.json({ id: result.insertId, id, idloja, nome, funcao, email });
     } catch (error) {
