@@ -16,7 +16,7 @@ app.use(express.json());
 const db = mysql.createPool({
     host: 'localhost',
     user: 'root', // Altere conforme necessário
-    password: '', // Altere conforme necessário
+    password: 'root', // Altere conforme necessário
     database: 'ipo'
 });
 
