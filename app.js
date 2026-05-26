@@ -106,7 +106,6 @@ app.post('/marca/eliminar/:cod', async (req, res) => {
 
 
 
-
 // Rota para obter X:limit clientes a partir de Y:ofsset regitos ordenados por nome aSC
 app.get('/clientes/:offset/:limit', async (req, res) => {
     try {
